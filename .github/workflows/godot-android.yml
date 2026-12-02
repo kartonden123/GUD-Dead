@@ -64,6 +64,11 @@ jobs:
         run: |
           "$GODOT" --headless --path GodotProject --import || true
 
+      - name: Smoke test scripts
+        run: |
+          "$GODOT" --headless --path GodotProject --quit-after 120 2>&1 | tee /tmp/smoke.log
+          ! grep -q "SCRIPT ERROR" /tmp/smoke.log
+
       - name: Export Android APK
         run: |
           mkdir -p build

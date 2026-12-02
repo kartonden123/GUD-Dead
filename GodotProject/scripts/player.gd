@@ -139,7 +139,7 @@ func _handle_weapons(dt: float) -> void:
 				hud().refresh_ammo()
 
 	var trigger := Ctrl.fire or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
-	var semi_ok := trigger and (w["auto"] or not _fired_last)
+	var semi_ok: bool = trigger and (w["auto"] or not _fired_last)
 	_fired_last = trigger
 	if semi_ok and reloading <= 0.0 and Time.get_ticks_msec() >= next_shot:
 		if w["mag"] <= 0:
@@ -189,7 +189,7 @@ func _shoot(w: Dictionary) -> void:
 	var hit := get_world_3d().direct_space_state.intersect_ray(q)
 	if hit:
 		to = hit["position"]
-		var bot := hit["collider"]
+		var bot = hit["collider"]
 		if bot != null and bot.has_method("take_damage"):
 			var head: bool = hit["position"].y > bot.global_position.y + 1.55
 			bot.take_damage(w["dmg"] * (1.7 if head else 1.0), true)

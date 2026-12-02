@@ -30,6 +30,7 @@ func _ready() -> void:
 	player.name = "Player"
 	player.set_script(player_script)
 	add_child(player)
+	player.setup(self)
 	var p := rng.randf_range(-MAP * 0.35, MAP * 0.35)
 	player.global_position = Vector3(p, 2.0, p)
 
