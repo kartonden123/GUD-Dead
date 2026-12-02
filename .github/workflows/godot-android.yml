@@ -58,7 +58,7 @@ jobs:
             -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
           sed -i "s|keystore/debug=\"\"|keystore/debug=\"$HOME/.local/share/godot/android/debug.keystore\"|; s|keystore/debug_user=\"\"|keystore/debug_user=\"androiddebugkey\"|; s|keystore/debug_password=\"\"|keystore/debug_password=\"android\"|" GodotProject/export_presets.cfg
-          grep keystore GodotProject/export_presets.cfg
+          grep keystore GodotProject/export_presets.cfg || true
 
       - name: Import project resources
         run: |
