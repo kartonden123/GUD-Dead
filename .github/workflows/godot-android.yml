@@ -49,6 +49,14 @@ jobs:
           cp "$HOME/godot-tpl/templates/"* "$HOME/.local/share/godot/export_templates/4.2.2.stable/"
           echo "GODOT=$HOME/godot-bin/Godot_v4.2.2-stable_linux.x86_64" >> "$GITHUB_ENV"
 
+      - name: Diagnostic dump
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME" || true
+          ls "$ANDROID_HOME/build-tools" || true
+          ls "$HOME/.local/share/godot/export_templates/"* || true
+          cat "$HOME/.config/godot/editor_settings-4.tres" 2>/dev/null || ls "$HOME/.config/godot/" || true
+
       - name: Generate debug keystore
         run: |
           mkdir -p "$HOME/.local/share/godot/android"
@@ -72,7 +80,8 @@ jobs:
       - name: Export Android APK
         run: |
           mkdir -p build
-          "$GODOT" --headless --path GodotProject --export-debug "Android" build/GUDDead.apk
+          "$GODOT" --headless --path GodotProject --verbose --export-debug "Android" build/GUDDead.apk 2>&1 | tee /tmp/export.log
+          grep -iE 'error|fail|not found|missing|invalid' /tmp/export.log || true
           ls -la build/
           sha256sum build/GUDDead.apk
 
