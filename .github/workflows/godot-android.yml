@@ -89,12 +89,12 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: GUDDead-APK
-          path: "$GITHUB_WORKSPACE/build/GUDDead.apk"
+          path: build/GUDDead.apk
 
       - name: Attach APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: "$GITHUB_WORKSPACE/build/GUDDead.apk"
+          files: build/GUDDead.apk
           overwrite_files: true
           body: |
             ## GUD Dead v0.1.0 — Android APK
