@@ -79,22 +79,22 @@ jobs:
 
       - name: Export Android APK
         run: |
-          mkdir -p build
-          "$GODOT" --headless --path GodotProject --verbose --export-debug "Android" build/GUDDead.apk 2>&1 | tee /tmp/export.log
+          mkdir -p "$GITHUB_WORKSPACE/build"
+          "$GODOT" --headless --path GodotProject --verbose --export-debug "Android" "$GITHUB_WORKSPACE/build/GUDDead.apk" 2>&1 | tee /tmp/export.log
           grep -iE 'error|fail|not found|missing|invalid' /tmp/export.log || true
-          ls -la build/
-          sha256sum build/GUDDead.apk
+          ls -la "$GITHUB_WORKSPACE/build/"
+          sha256sum "$GITHUB_WORKSPACE/build/GUDDead.apk"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: GUDDead-APK
-          path: build/GUDDead.apk
+          path: "$GITHUB_WORKSPACE/build/GUDDead.apk"
 
       - name: Attach APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: build/GUDDead.apk
+          files: "$GITHUB_WORKSPACE/build/GUDDead.apk"
           overwrite_files: true
           body: |
             ## GUD Dead v0.1.0 — Android APK
