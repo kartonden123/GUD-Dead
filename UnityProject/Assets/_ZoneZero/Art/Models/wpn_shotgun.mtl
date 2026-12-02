@@ -1,0 +1,43 @@
+# Zone Zero BR materials
+newmtl gunmetal
+Kd 0.8 0.8 0.8
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+map_Kd ../Textures/gunmetal_albedo.png
+
+newmtl wood
+Kd 0.8 0.8 0.8
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+map_Kd ../Textures/wood_crate_albedo.png
+
+newmtl concrete
+Kd 0.8 0.8 0.8
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+map_Kd ../Textures/wall_concrete_albedo.png
+
+newmtl metal
+Kd 0.8 0.8 0.8
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+map_Kd ../Textures/metal_rust_albedo.png
+
+newmtl camo
+Kd 0.8 0.8 0.8
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+map_Kd ../Textures/fabric_camo_albedo.png
+
+newmtl skin
+Kd 0.8 0.8 0.8
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+map_Kd ../Textures/skin_hands_albedo.png
+
+newmtl grass
+Kd 0.8 0.8 0.8
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+map_Kd ../Textures/ground_grass_albedo.png
+
